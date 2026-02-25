@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Denied{% endblock %}
+
+{% block content %}
+<div class="container text-center" style="padding: 4rem 0;">
+    <div style="font-size: 6rem; margin-bottom: 1rem;">🚫</div>
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">403 - Access Denied</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+        Sorry, you don't have permission to access this page. Please contact the administrator if you believe this is an
+        error.
+    </p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Go Home</a>
+</div>
+{% endblock %}

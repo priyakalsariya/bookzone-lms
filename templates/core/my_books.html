@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}My Books{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #FFF3E0;
+    }
+
+    h2 {
+        text-align: center;
+        font-size:35px;
+        margin-bottom: 20px;
+        color: #f5f4f4;
+        font-weight: bold;
+    }
+
+    table {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        background-color: #FAEBD7;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #8D6E63;
+        color: #FFF;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #F3D5B5;
+    }
+
+    tr:hover {
+        background-color: #FFE0B2;
+    }
+
+    td {
+        color: #4E342E;
+        font-size: 15px;
+    }
+
+    .btn-danger {
+        background-color: #D84315;
+        color: white;
+        padding: 6px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .btn-danger:hover {
+        background-color: #BF360C;
+    }
+
+    .no-books {
+        text-align: center;
+        padding: 20px;
+        font-style: italic;
+        color: #8D6E63;
+    }
+</style>
+
+<h2>My Issued Books</h2>
+
+<table>
+    <tr>
+        <th>Book</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.book.title }}</td>
+        <td>{{ t.due_date|date:"M d, Y" }}</td>
+        <td>{{ t.status }}</td>
+        <td>
+            {% if t.status == "ISSUED" %}
+                <a href="{% url 'return_book' t.id %}" class="btn-danger">Return</a>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="no-books">No books issued.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookZone{% endblock %} | Library System</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main.container {
+    flex: 1;
+    padding: 2rem 1rem;
+
+    /* Background image */
+    background-image: url("{% static 'images/background.jpeg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Overlay for readability */
+    position: relative;
+}
+
+/* Overlay layer */
+main.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(105, 83, 45, 0.52); /* theme overlay */
+    z-index: 0;
+}
+
+/* Keep content above overlay */
+main.container > * {
+    position: relative;
+    z-index: 1;
+}
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+        }
+
+        .brand {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.9rem;
+            font-size: 0.85rem;
+            border-radius: 20px;
+        }
+
+        /* Messages */
+        .messages .alert {
+             background:white;
+             width:20%;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            color:red;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        footer a {
+            margin: 0 1rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer p {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container nav-content">
+        <a href="{% url 'home' %}" class="brand">📚 BookZone</a>
+
+        <ul class="nav-links">
+            {% if user.is_authenticated %}
+                {% if user.is_superuser or user.is_staff %}
+                    <li><a href="{% url 'admin_dashboard' %}" class="nav-link">Dashboard</a></li>
+                    <li><a href="{% url 'manage_users' %}" class="nav-link">Users</a></li>
+                {% else %}
+                    <li><a href="{% url 'user_dashboard' %}" class="nav-link">Catalog</a></li>
+                    <li><a href="{% url 'my_books' %}" class="nav-link">My Books</a></li>
+                    <li><a href="{% url 'profile' %}" class="nav-link">Profile</a></li>
+                {% endif %}
+
+                <li>
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+                    </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'search' %}" class="nav-link">Search</a></li>
+                <li><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                <li><a href="{% url 'register' %}" class="btn btn-primary btn-sm">Sign Up</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    {% if messages %}
+        <div class="messages mb-4">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="container">
+        <div>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="{% url 'search' %}">Search</a>
+        </div>
+        <p>&copy; 2026 BookZone Public Library Management System</p>
+    </div>
+</footer>
+
+</body>
+</html>

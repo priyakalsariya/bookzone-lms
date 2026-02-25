@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<style>
+.register-wrapper {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 480px;
+    background: #FFEBC8;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease;
+}
+
+.register-header {
+    background: linear-gradient(135deg, #dda988, #B77466);
+    padding: 1rem;
+    text-align: center;
+}
+
+.register-header h2 {
+    color: #3b241c;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.register-subtitle {
+    color: #5c3a2e;
+    font-size: 0.9rem;
+}
+
+.register-body {
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #3b241c;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+input {
+    width: 90%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #957C62;
+    margin-top: 4px;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #B77466;
+    box-shadow: 0 0 0 2px rgba(183,116,102,0.2);
+}
+
+.register-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 1rem;
+    background: #B77466;
+    border: none;
+    color: #fff;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #a96558;
+    transform: translateY(-2px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #6b4a3d;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: #B77466;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform: translateY(15px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
+
+<div class="register-wrapper">
+
+    <div class="register-card">
+
+        <div class="register-header">
+            <h2>Create Account</h2>
+            <p class="register-subtitle">Join BookZone and explore thousands of books</p>
+        </div>
+
+        <div class="register-body">
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="form-group">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small style="color:#6b4a3d;">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small style="color:red;">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="register-btn">Register</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

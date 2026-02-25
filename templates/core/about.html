@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+
+<style>
+.about-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 2rem 1rem;
+}
+
+.about-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #3b241c;
+}
+
+.about-card {
+    background: #FFEBC8;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.about-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4a2f26;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1.5rem;
+}
+
+.value-card {
+    background: #E2B59A;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.value-card h3 {
+    margin-bottom: 0.5rem;
+    color: #3b241c;
+}
+
+.value-card p {
+    color: #6b4a3d;
+}
+</style>
+
+<div class="about-container">
+
+    <h1 class="about-title">BookZone Public Library</h1>
+
+    <div class="about-card">
+        <p>
+            Welcome to <strong>BookZone Public Library</strong>, a modern sanctuary for knowledge seekers,
+            book lovers, and curious minds. Established in 2026, our mission is to provide free and equitable
+            access to information, promote lifelong learning, and foster a love for reading within our community.
+        </p>
+
+        <p>
+            Our digital management system allows members to browse our extensive catalog, manage their loans,
+            and discover new favorites from the comfort of their homes.
+        </p>
+    </div>
+
+    <h2 class="about-title">Our Core Values</h2>
+
+    <div class="values-grid">
+
+        <div class="value-card">
+            <div class="value-icon">📚</div>
+            <h3>Access</h3>
+            <p>Knowledge for everyone, everywhere.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">💡</div>
+            <h3>Innovation</h3>
+            <p>Embracing technology to serve you better.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <h3>Community</h3>
+            <p>Building connections through stories.</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

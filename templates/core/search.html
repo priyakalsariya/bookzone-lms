@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Books</title>
+
+    <style>
+        :root {
+            --primary: #B77466;
+            --secondary: #957C62;
+            --background: #FFE1AF;
+            --surface: #E2B59A;
+            --text: #3a2a22;
+            --muted: #6b4f3a;
+            --radius: 14px;
+            --shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--secondary);
+            margin-top: 20px;
+        }
+
+        /* Search box */
+        .search-box {
+            background: var(--surface);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 20px auto;
+            width: 90%;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input,
+        .search-box select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d4a98a;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: var(--secondary);
+        }
+
+        /* Grid */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Card */
+        .book-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 12px;
+            transition: 0.2s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Image */
+        .book-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .book-card h3 {
+            margin: 5px 0;
+            color: var(--secondary);
+        }
+
+        .book-card p {
+            font-size: 14px;
+            color: var(--text);
+            margin: 3px 0;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .badge-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Buttons */
+        .card-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Empty */
+        .no-books {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-box form {
+                flex-direction: column;
+            }
+
+            .book-img {
+                height: 150px;
+            }
+        }
+        .back-btn {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 14px;
+    background: #B77466;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #a96558;
+}
+
+.like-btn{
+    background: none;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    font-size: 13px;;
+    cursor: pointer;
+    color: #999;
+    transition: 0.3s;
+}
+
+.like-btn:hover{
+    transform: scale(1.2);
+}
+
+.like-btn.liked{
+    color: red;
+}
+    </style>
+</head>
+
+<body>
+<a href="{% url 'user_dashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+<h1>Search Books</h1>
+
+<div class="search-box">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search by book title or author..." value="{{ request.GET.q }}">
+        
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div class="book-grid">
+    {% if books %}
+        {% for book in books %}
+        <div class="book-card">
+
+            {% if book.image_url %}
+                <img src="{{ book.image_url }}" class="book-img" alt="{{ book.title }}">
+            {% else %}
+                <img src="https://via.placeholder.com/300x180?text=No+Image" class="book-img">
+            {% endif %}
+
+            <h3>{{ book.title }}</h3>
+            <p><b>Author:</b> {{ book.author }}</p>
+            <p><b>Category:</b> {{ book.category }}</p>
+            <p><b>ISBN:</b> {{ book.isbn }}</p>
+
+
+            <div class="card-buttons">
+               <a href="{% url 'borrow_book' book.id %}" class="btn-outline ">Issue</a>
+                <button class="like-btn {% if book.id in liked_books %}liked{% endif %}" 
+        data-book-id="{{ book.id }}">
+    ♥ Like
+            </button>
+            </div>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-books">
+            <h3>No books found</h3>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+<script>
+document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+        const bookId = this.dataset.bookId;
+        const heart = this;
+
+        fetch(`/like-book/${bookId}/`)
+        .then(response => response.json())
+        .then(data => {
+            if(data.liked){
+                heart.classList.add('liked');
+            } else {
+                heart.classList.remove('liked');
+            }
+        });
+    });
+});
+</script>

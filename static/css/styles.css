@@ -1,0 +1,174 @@
+/* =========================
+   ROOT THEME
+========================= */
+:root {
+    --primary: #B77466;
+    --secondary: #957C62;
+    --background: #FFE1AF;
+    --surface: #E2B59A;
+    --text: #3a2a22;
+    --text-muted: #6b4f3a;
+    --border: #d6a88a;
+
+    --radius: 12px;
+    --shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+    background: var(--background);
+    font-family: "Segoe UI", sans-serif;
+    color: var(--text);
+    margin: 0;
+}
+
+h1,h2,h3 {
+    color: var(--secondary);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.container {
+    padding: 1.5rem;
+}
+
+/* =========================
+   CARD & GRID
+========================= */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.2rem;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================
+   BOOK IMAGE
+========================= */
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* =========================
+   CARD BODY
+========================= */
+.card-body {
+    padding: 1rem;
+}
+
+.card-body h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.3rem;
+}
+
+.card-body p {
+    font-size: 0.85rem;
+    margin: 0.2rem 0;
+    color: var(--text-muted);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   BADGES
+========================= */
+.badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+}
+
+.badge-success {
+    background: #4caf50;
+    color: white;
+}
+
+.badge-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+/* =========================
+   FORMS
+========================= */
+input, select {
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    width: 100%;
+}
+
+/* =========================
+   TABLES
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+}
+
+th, td {
+    padding: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 140px;
+    }
+}

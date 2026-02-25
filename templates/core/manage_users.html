@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+
+<style>
+:root{
+    --primary:#B77466;
+    --bg:#FFE1AF;
+    --card:#E2B59A;
+    --text:#5a3e2b;
+    --success:#4caf50;
+    --danger:#c0392b;
+    --warning:#f39c12;
+    --radius:14px;
+    --shadow:0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* Header */
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.page-header h1{
+    color:white;
+    font-weight:700;
+}
+
+/* Buttons */
+.back-btn{
+    background:var(--primary);
+    color:white;
+    padding:8px 16px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#8e5648;
+}
+
+/* Card */
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    margin-bottom:30px;
+    overflow:hidden;
+}
+
+.card-header{
+    background:var(--primary);
+    padding:14px 18px;
+}
+
+.card-header h3{
+    color:white;
+    margin:0;
+}
+
+/* Table */
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #d1a890;
+    color:var(--text);
+    font-size:14px;
+}
+
+th{
+    background:#f5d2b8;
+    font-weight:700;
+}
+
+tr:nth-child(even){
+    background:#fde7d2;
+}
+
+tr:hover{
+    background:#f9dcc2;
+}
+
+/* Badges */
+.badge{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+    font-weight:600;
+}
+
+.badge-success{background:var(--success);}
+.badge-danger{background:var(--danger);}
+.badge-warning{background:var(--warning);}
+
+/* Buttons */
+.actions{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn-sm{
+    padding:6px 12px;
+    font-size:12px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-outline{
+    border:1px solid var(--text);
+    color:var(--text);
+    background:transparent;
+}
+
+.btn-danger{
+    background:var(--danger);
+    color:white;
+}
+
+.btn-primary:hover{background:#8e5648;}
+.btn-outline:hover{background:var(--text);color:white;}
+.btn-danger:hover{background:#8e1b10;}
+
+/* Protected text */
+.protected{
+    color:#777;
+    font-style:italic;
+}
+
+/* Empty rows */
+.empty-text{
+    text-align:center;
+    padding:20px;
+    font-style:italic;
+    color:#555;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .page-header{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    th,td{
+        font-size:13px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+}
+</style>
+
+<div class="page-header">
+    <h1>Member Management</h1>
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Registered Members</h3>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Joined On</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.date_joined|date:"M d, Y" }}</td>
+                    <td>
+                        {% if u.is_superuser %}
+                            <span class="badge badge-warning">Super Admin</span>
+                        {% elif u.is_staff %}
+                            <span class="badge badge-warning">Admin</span>
+                        {% elif u.is_active %}
+                            <span class="badge badge-success">Active</span>
+                        {% else %}
+                            <span class="badge badge-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not u.is_superuser %}
+                        <div class="actions">
+                            {% if u.is_staff %}
+                                <a href="{% url 'toggle_staff_status' u.id %}" class="btn-outline btn-sm"
+                                   onclick="return confirm('Remove admin from {{ u.username }}?')">Remove Admin</a>
+                            {% else %}
+                                <a href="{% url 'toggle_staff_status' u.id %}" class="btn-primary btn-sm"
+                                   onclick="return confirm('Make {{ u.username }} Admin?')">Make Admin</a>
+                            {% endif %}
+
+                            {% if u.is_active %}
+                                <a href="{% url 'toggle_user_status' u.id %}" class="btn-outline btn-sm">Deactivate</a>
+                            {% else %}
+                                <a href="{% url 'toggle_user_status' u.id %}" class="btn-primary btn-sm">Activate</a>
+                            {% endif %}
+
+                            <a href="{% url 'delete_user' u.id %}" class="btn-danger btn-sm"
+                               onclick="return confirm('Delete this user?')">Delete</a>
+                        </div>
+                        {% else %}
+                            <span class="protected">Protected</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-text">No members found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Recent Transaction Log</h3>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Book</th>
+                    <th>Action</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in transactions %}
+                <tr>
+                    <td>{{ t.user.username }}</td>
+                    <td>{{ t.book.title }}</td>
+                    <td>{% if t.status == 'ISSUED' %}Borrowed{% else %}Returned{% endif %}</td>
+                    <td>
+                        {% if t.status == 'ISSUED' %}
+                            {{ t.borrow_date|date:"M d H:i" }}
+                        {% else %}
+                            {{ t.return_date|date:"M d H:i" }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-text">No interactions yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

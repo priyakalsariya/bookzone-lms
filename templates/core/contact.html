@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+<style>
+.contact-wrapper {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-container {
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Heading */
+.contact-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #3b241c;
+}
+
+/* Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Cards */
+.card {
+    background: #FFEBC8;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* Card body */
+.card-body {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-body h3 {
+    color: #3b241c;
+    margin-bottom: 0.5rem;
+}
+
+.card-body p {
+    color: #6b4a3d;
+    line-height: 1.6;
+}
+
+/* Card header */
+.card-header {
+    background: linear-gradient(135deg, #dda988, #B77466);
+    padding: 1rem;
+    border-radius: 16px 16px 0 0;
+    text-align: center;
+}
+
+.card-header h3 {
+    margin: 0;
+    color: #3b241c;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #3b241c;
+}
+
+/* Inputs */
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #957C62;
+    background: #fffaf0;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #B77466;
+    box-shadow: 0 0 0 2px rgba(183,116,102,0.2);
+}
+
+/* Button */
+.btn-primary {
+    background: #B77466;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #a96558;
+    transform: translateY(-2px);
+}
+
+/* Animation */
+.card, h1 {
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<div class="contact-wrapper">
+<div class="contact-container">
+
+    <h1>Contact Us</h1>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <div class="card-body">
+                <h3>Visit Us</h3>
+                <p>
+                    123 Library Lane<br>
+                    Knowledge City, ED 54321
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h3>Get in Touch</h3>
+                <p>
+                    Phone: (555) 123-4567<br>
+                    Email: support@bookzone.library
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h3>Hours</h3>
+                <p>
+                    Mon-Fri: 9:00 AM - 8:00 PM<br>
+                    Sat-Sun: 10:00 AM - 6:00 PM
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Send us a Message</h3>
+        </div>
+        <div class="card-body">
+
+            <form>
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" class="form-control" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" rows="5" placeholder="How can we help you?"></textarea>
+                </div>
+
+                <button type="button" class="btn btn-primary"
+                    onclick="alert('Thank you for your feedback! This is a demo form.')">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background-color: #FFE1AF;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 10px 5px;
+}
+
+.dashboard-header h1 {
+    color: #e9e3dd;x    
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: #B77466;
+    color: #FFE1AF;
+}
+
+.btn-outline {
+    border: 2px solid #957C62;
+    color: #957C62;
+    background: transparent;
+}
+
+.btn-danger {
+    background: #8B2E2E;
+    color: #FFE1AF;
+}
+
+.btn-sm {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Stats */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #E2B59A;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #B77466;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #5A3D2B;
+}
+
+/* Card */
+.card {
+    background: #FFE1AF;
+    border-radius: 14px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    background: #957C62;
+    color: #FFE1AF;
+    padding: 14px;
+    border-radius: 14px 14px 0 0;
+}
+
+.card-header h3 {
+    margin: 0;
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #E2B59A;
+    padding: 12px;
+    text-align: left;
+    color: #5A3D2B;
+}
+
+td {
+    padding: 12px;
+    border-top: 1px solid #d9bfa6;
+    color: #4a2f26;
+}
+
+tr:nth-child(even) {
+    background-color: #FFF1D6;
+}
+
+tr:hover {
+    background-color: #F3C6A5;
+}
+
+/* Badges */
+.badge {
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    color: #FFE1AF;
+}
+
+.badge-success {
+    background: #4CAF50;
+}
+
+.badge-danger {
+    background: #C0392B;
+}
+
+/* Utility */
+.text-center {
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+</style>
+
+<!-- Header -->
+<div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <div class="actions">
+        <a href="{% url 'view_fines' %}" class="btn btn-primary">Fines</a>
+        <a href="{% url 'view_issued_books' %}" class="btn btn-primary">View Registry</a>
+        <a href="{% url 'manage_categories' %}" class="btn btn-primary">Manage Categories</a>
+        <a href="{% url 'add_book' %}" class="btn btn-primary">+ Add New Book</a>
+    </div>
+</div>
+
+<!-- Stats -->
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_books }}</div>
+        <div class="stat-label">Total Books</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ users_count }}</div>
+        <div class="stat-label">Registered Members</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ active_issues }}</div>
+        <div class="stat-label">Active Borrowings</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value" style="color:#C0392B;">{{ overdue_issues }}</div>
+        <div class="stat-label">Overdue Books</div>
+    </div>
+</div>
+
+<!-- Inventory -->
+<div class="card">
+    <div class="card-header">
+        <h3>Book Inventory</h3>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>ISBN</th>
+                    <th>Copies</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.publisher }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td>
+                        <span class="badge {% if book.available_copies > 0 %}badge-success{% else %}badge-danger{% endif %}">
+                            {{ book.available_copies }} / {{ book.total_copies }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'edit_book' book.id %}" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="{% url 'delete_book' book.id %}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure?')">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No books found in the library.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

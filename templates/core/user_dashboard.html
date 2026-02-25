@@ -1,0 +1,209 @@
+﻿{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+/* Page Header */
+.dashboard-header {
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    color: #fffaf8;
+}
+
+.dashboard-header p {
+    color: #ebe3e1;
+}
+
+/* Stats Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #E2B59A;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #B77466;
+}
+
+.stat-label {
+    color: #4a2f26;
+    font-weight: 600;
+}
+
+/* Card */
+.card {
+    background: #FFEBC8;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    padding: 12px;
+    font-weight: bold;
+    background: #B77466;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #B77466;
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid #B77466;
+    color: #B77466;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f3caa9;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.8rem;
+}
+
+.badge-success {
+    background: green;
+}
+
+.badge-danger {
+    background: red;
+}
+
+.text-center {
+    text-align: center;
+}
+</style>
+
+<!-- Header -->
+<div class="dashboard-header">
+    <h1>Welcome, {{ user.username }} 👋</h1>
+    <p>Manage your borrowed books and explore the library.</p>
+</div>
+
+<!-- Stats Section -->
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_books }}</div>
+        <div class="stat-label">Total Books</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ issued_books }}</div>
+        <div class="stat-label">Issued Books</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ overdue_books }}</div>
+        <div class="stat-label">Overdue</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">₹{{ total_fine }}</div>
+        <div class="stat-label">Total Fine</div>
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="card">
+    <div class="card-header">Quick Actions</div>
+    <div class="card-body" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="{% url 'search' %}" class="btn btn-primary">🔍 Search Books</a>
+        <a href="{% url 'my_books' %}" class="btn btn-outline">📚 My Books</a>
+        <a href="{% url 'profile' %}" class="btn btn-outline">👤 Profile</a>
+    </div>
+</div>
+
+<!-- Issued Books Table -->
+<div class="card">
+    <div class="card-header">Recently Issued Books</div>
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Issued Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for book in recent_books %}
+                <tr>
+                    <td>{{ book.book.title }}</td>
+                    <td>{{ book.issue_date|date:"M d, Y" }}</td>
+                    <td>{{ book.due_date|date:"M d, Y" }}</td>
+
+                    {% if book.is_overdue %}
+                        <td><span class="badge badge-danger">Overdue</span></td>
+                    {% else %}
+                        <td><span class="badge badge-success">On Time</span></td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">No books issued yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Issue Book{% endblock %}
+
+{% block content %}
+
+<style>
+    .issue-wrapper {
+        min-height: calc(100vh - 160px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .issue-card {
+        width: 100%;
+        max-width: 520px;
+        background: #FFEBC8;
+        border-radius: 16px;
+        padding: 24px 26px 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .issue-card h2 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+        color: #3b241c;
+    }
+
+    .issue-meta {
+        margin-bottom: 18px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #fdf4e3;
+        border: 1px solid #f2cfa5;
+    }
+
+    .issue-meta p {
+        margin: 4px 0;
+        color: #5b3b2f;
+    }
+
+    .issue-meta strong {
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #4a2f26;
+    }
+
+    .form-group input[type="date"] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #d9b08c;
+        outline: none;
+        font-size: 0.95rem;
+    }
+
+    .form-errors {
+        margin: 4px 0 10px;
+        color: #b91c1c;
+        font-size: 0.9rem;
+    }
+
+    .issue-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 4px;
+    }
+
+    .issue-actions .btn {
+        flex: 1;
+        text-align: center;
+    }
+</style>
+
+<div class="issue-wrapper">
+    <div class="issue-card">
+        <h2>Issue Book</h2>
+
+        <div class="issue-meta">
+            <p><strong>Book:</strong> {{ book.title }}</p>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <!-- hidden field so the form knows which book is being issued -->
+            <input type="hidden" name="book" value="{{ book.id }}">
+
+            <div class="form-group">
+                <label>Due Date</label>
+                {{ form.due_date }}
+            </div>
+
+            {% if form.errors %}
+                <div class="form-errors">{{ form.errors }}</div>
+            {% endif %}
+
+            <div class="issue-actions">
+                <button type="submit" class="btn btn-primary">Confirm Issue</button>
+                <a href="{% url 'search' %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

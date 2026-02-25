@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    .login-wrapper {
+        min-height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: var(--shadow-lg);
+        animation: fadeIn 0.6s ease;
+    }
+
+    .login-title {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+
+    .login-subtitle {
+        text-align: center;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.65rem 0.9rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font-size: 0.95rem;
+        transition: 0.2s ease;
+        outline: none;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(79,70,229,0.15);
+    }
+
+    .login-btn {
+        width: 100%;
+        margin-top: 1rem;
+        padding: 0.7rem;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .login-footer a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform: translateY(15px);}
+        to {opacity:1; transform: translateY(0);}
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <h2 class="login-title">Welcome Back 👋</h2>
+        <p class="login-subtitle">Login to your BookZone account</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary login-btn">Login</button>
+        </form>
+
+        <div class="login-footer">
+            Don't have an account?
+            <a href="{% url 'register' %}">Sign up</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

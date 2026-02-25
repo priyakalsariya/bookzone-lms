@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Issue Book{% endblock %}
+
+{% block content %}
+<style>
+.issue-card {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.issue-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+}
+button:hover {
+    background: #388e3c;
+}
+</style>
+
+<div class="issue-card">
+    <h2>📚 Issue Book</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Select Book</label>
+            {{ form.book }}
+        </div>
+
+        <div class="form-group">
+            <label>Due Date</label>
+            {{ form.due_date }}
+        </div>
+
+        {% if form.errors %}
+            <p style="color:red">{{ form.errors }}</p>
+        {% endif %}
+
+        <button type="submit">Issue Book</button>
+    </form>
+
+    <a href="{% url 'user_dashboard' %}">⬅ Back to Dashboard</a>
+</div>
+{% endblock %}

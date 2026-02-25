@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Fine Report{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #FFF3E0;
+    }
+
+    h1 {
+        color: #e6d7d0;
+        font-weight: bold;
+        
+        
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .btn-outline {
+        border: 2px solid #8D6E63;
+        color: #8D6E63;
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+
+    .btn-outline:hover {
+        background-color: #8D6E63;
+        color: white;
+    }
+
+    .card {
+        background-color: #FAEBD7;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 12px 14px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #8D6E63;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #F3D5B5;
+    }
+
+    tr:hover {
+        background-color: #FFE0B2;
+    }
+
+    td {
+        color: #4E342E;
+        font-size: 15px;
+    }
+
+    .badge-danger {
+        background-color: #D84315;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .fine-amount {
+        color: #BF360C;
+        font-weight: bold;
+    }
+
+    .text-center {
+        text-align: center;
+        color: #8D6E63;
+        font-style: italic;
+    }
+</style>
+
+<div class="top-bar">
+    <h1>Fine Management</h1>
+    <a href="{% url 'admin_dashboard' %}" class="btn-outline">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Book Title</th>
+                    <th>Days Overdue</th>
+                    <th>Fine Amount</th>
+                    <th>Returned On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fine in fines %}
+                <tr>
+                    <td style="font-weight: 500;">{{ fine.user.username }}</td>
+                    <td>{{ fine.book.title }}</td>
+                    <td>
+                        <span class="badge-danger">{{ fine.days_overdue }} days</span>
+                    </td>
+                    <td class="fine-amount">₹{{ fine.fine_amount }}</td>
+                    <td>{{ fine.return_date|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No fines collected yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

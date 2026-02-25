@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-wrapper {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 650px;
+    background: #FFEBC8;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #dda988, #B77466);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background: #fff;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #B77466;
+    font-weight: bold;
+}
+
+.profile-header h2 {
+    color: #3b241c;
+    margin: 0.5rem 0 0;
+}
+
+.profile-header p {
+    color: #5c3a2e;
+    font-size: 0.9rem;
+}
+
+.profile-body {
+    padding: 2rem;
+}
+
+/* Info rows */
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e0c9b0;
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-label {
+    font-weight: 600;
+    color: #3b241c;
+}
+
+.profile-value {
+    color: #5c3a2e;
+}
+
+/* Form */
+.form-group {
+    margin-top: 1rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #3b241c;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #957C62;
+    margin-top: 4px;
+}
+
+/* Buttons */
+.profile-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.profile-btn {
+    padding: 10px 25px;
+    border-radius: 25px;
+    background: #B77466;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 0 5px;
+}
+
+.profile-btn:hover {
+    background: #a96558;
+    transform: translateY(-2px);
+}
+
+.profile-btn-outline {
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: 2px solid #B77466;
+    color: #B77466;
+    background: transparent;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.profile-btn-outline:hover {
+    background: #B77466;
+    color: #fff;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform: translateY(15px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
+
+<div class="profile-wrapper">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ user.username|slice:":1"|upper }}
+            </div>
+            <h2>{{ user.username }}</h2>
+            <p>{{ user.email }}</p>
+        </div>
+
+        <div class="profile-body">
+
+            <!-- Profile Info -->
+            <div class="profile-row">
+                <span class="profile-label">Username</span>
+                <span class="profile-value">{{ user.username }}</span>
+            </div>
+
+            <div class="profile-row">
+                <span class="profile-label">Joined On</span>
+                <span class="profile-value">{{ user.date_joined|date:"d M Y" }}</span>
+            </div>
+
+            <!-- Edit Profile Form -->
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" value="{{ user.first_name }}" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" value="{{ user.last_name }}" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" value="{{ user.email }}" class="form-control">
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="profile-btn">Update Profile</button>
+                    <a href="{% url 'user_dashboard' %}" class="profile-btn-outline">Back to Dashboard</a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
